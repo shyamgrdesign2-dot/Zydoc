@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:['extraction.spec.ts','ingestion.spec.ts','chat.spec.ts','live-workflow.spec.ts'],fullyParallel:true,workers:2,timeout:60000,use:{baseURL:'http://127.0.0.1:5174',viewport:{width:1440,height:1000},headless:true},webServer:{command:'VITE_DEMO=0 VITE_MOCK=0 npm run dev -- --port 5174',url:'http://127.0.0.1:5174',reuseExistingServer:!process.env.CI},reporter:'list'});

@@ -1,0 +1,11 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import '@dhspl-tatvacare/tesseract-ui/styles.css';
+import './theme/zyvelor.css';
+import App from './App';
+import { setIconBaseUrl } from '@dhspl-tatvacare/tesseract-ui';
+setIconBaseUrl('/tp-icons');
+const client=new QueryClient();
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><QueryClientProvider client={client}><BrowserRouter><App/></BrowserRouter></QueryClientProvider></React.StrictMode>);

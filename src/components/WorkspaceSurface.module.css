@@ -1,0 +1,7 @@
+.surface{position:relative;z-index:1;min-width:0;margin:-18px 16px 0;padding:22px;background:var(--zy-raised);border:1px solid var(--zy-subtle);border-radius:12px;box-shadow:0 5px 18px rgba(30,41,59,.035)}
+@media(max-width:700px){.surface{margin-left:8px;margin-right:8px;padding:16px 12px}}
+.surface{margin-top:-32px;min-height:calc(100dvh - 210px);padding:18px}
+@media(max-width:700px){.surface{padding:16px 12px;min-height:calc(100dvh - 250px)}}
+/* Keep the first interactive row below the sticky banner's overlapping lip. */
+.surface{padding-top:40px}
+@media(max-width:700px){.surface{padding-top:38px}}

@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:['demo-flow.spec.ts','workflow-review.spec.ts'],fullyParallel:true,workers:2,timeout:60000,use:{baseURL:'http://127.0.0.1:5173',viewport:{width:1440,height:1000},headless:true},webServer:{command:'VITE_DEMO=1 npm run dev -- --port 5173',url:'http://127.0.0.1:5173',reuseExistingServer:true},reporter:'list'});

@@ -1,0 +1,10 @@
+export const PRODUCT_NAME = 'ZyDoc';
+export const PRODUCT_TAGLINE = 'by ZyVelor Labs';
+export const MOCK = import.meta.env.VITE_MOCK === '1';
+export type Box = [number, number, number, number];
+export type Citation = { page: number; region?: string };
+export type PageInfo = { page: number; width: number; height: number; image: string; boxes: Record<string, Box> };
+export type ReviewStatus = 'draft' | 'verified' | 'edited' | 'removed';
+export type Value = { id: string; field: string; group: string; value: string; asWritten: string; confidence: number; cite: Citation; also?: Citation[]; flags?: string[]; review: { status: ReviewStatus; by?: string; at?: string; readAs?: string } };
+export type FileRecord = { id: string; name: string; subject: string; pages: number | null; processor: string; status: 'Ready for review' | 'Verified' | 'Staged'; kind: string; created: string };
+export type AuditEvent = { id: string; at: string; by: string; action: string; valueId: string; before: Value; after: Value };

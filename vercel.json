@@ -1,0 +1,7 @@
+{
+  "installCommand": "node scripts/install.mjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [{ "source": "/((?!assets/|tp-icons/|fonts/|samples/).*)", "destination": "/index.html" }]
+}
