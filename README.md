@@ -51,3 +51,5 @@ npm run test:live
 ```
 
 Browser tests use synthetic documents and intercepted API responses; they do not validate customer data or real credential access. See `docs/release-readiness.md` for scenarios and remaining service dependencies. Historical docs describe earlier iterations and are superseded by this README and the release-readiness document.
+
+The latest live-chat contract audit and required backend work are documented in [Document-scoped Velora chat](docs/document-chat-integration.md). The chat hero and searchable New chat picker are available in both builds; live document-scoped sending remains blocked by the current backend contract.

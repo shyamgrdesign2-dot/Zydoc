@@ -17,7 +17,7 @@ for(const width of [390,768])test(`document and chat layout at ${width}px`,async
 });
 
 test('full-page chat requires a document and separates conversations',async({page})=>{
- await page.goto('/chat');await expect(page.getByRole('heading',{name:'Select a document to start a chat'})).toBeVisible();
+ await page.goto('/chat');await expect(page.getByRole('heading',{name:'Select a document to start a chat'})).toBeVisible();await expect(page.locator('[data-section-header]')).toContainText('Chat');await page.getByLabel('Search chat documents',{exact:true}).fill('not-a-document');await expect(page.getByRole('status')).toContainText('No documents match');await page.getByLabel('Search chat documents',{exact:true}).fill('Northstar');await expect(page.getByRole('button',{name:'Ananya Rao · Lab report.txt',exact:true})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Parse',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Extract',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Northstar · Supply invoice.txt',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('main#main-content')).toHaveCount(1);
  await page.getByLabel('Your question',{exact:true}).fill('What is the total amount?');await page.getByRole('button',{name:'Send question'}).click();await expect(page.getByLabel('Document conversation')).toContainText('₹12,744.00');
