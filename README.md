@@ -28,7 +28,7 @@ Set `VITE_PARSE_API_BASE` to the parsing backend (not the frontend URL). Optiona
 4. Review the structured result beside its source. Demo review includes source regions, field correction, verification, removal/restoration and next-to-review. Live results preserve nested objects, arrays, numbers and booleans in editable controls.
 5. Save a new review snapshot and reopen it from Home/history. Previous outputs remain available.
 
-Chat opens a right drawer with recent conversations, new/delete chat, quick questions, source evidence, data-work traces, copy/export, structured response blocks and data explorer. Demo sessions are document-scoped. Connected chat searches the indexed workspace because the existing API has no selected-document filter.
+The sidebar contains Home, Configure and Chat. Chat opens a full-page workspace with a document selector, document list and recent conversations. New chat requires choosing a document. Demo conversations support quick questions, source evidence, data-work traces, copy/export and persistent document-scoped history. Connected sending is unavailable until the backend supports document-scoped queries; the existing workspace-wide API is never silently used for a selected document.
 
 ## Verified integration boundaries
 

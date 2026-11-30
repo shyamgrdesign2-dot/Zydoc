@@ -11,7 +11,7 @@
 | Parse-only work | Skip extraction specification and explicitly run parsing. Supported source formats and spreadsheet approval follow Velora. |
 | Extraction-only work | Supply field JSON and PDF/image; parsing is not a prerequisite for this service. |
 | Review and rerun | Reopen earlier steps. New results are additional history snapshots; unsaved edits require deliberate discard. |
-| Chat | Right drawer with conversation history, new/delete, quick questions, Markdown, charts/table view, evidence, data-work trace, data explorer and copy/export. |
+| Chat | Full-page document-scoped demo with document picker, conversation history, new/delete, quick questions, Markdown, evidence, data-work trace and copy/export. |
 
 ## Interaction and state checks
 
@@ -31,7 +31,7 @@
 - This is a deployment-ready frontend prototype, not a shared medical-record backend. Local library/presets/review history are browser-specific.
 - Real extraction, parsing and chat require the deployed backend URL, valid service credentials and CORS permission for the Vercel origin.
 - The supplied extraction frontend has no consumed contract for confidence or page-region coordinates. Live comparison does not invent them; the rich citation demo uses explicitly synthetic pages.
-- Connected chat searches all indexed data authorized for the account. The service has no document-only filter.
+- Connected document chat cannot send until a document-only backend filter is available. The supplied service searches the full workspace, so it is not used as a fallback.
 - Classification has no supplied frontend/API contract. No classifier or claimed accuracy was added.
 - Binary files in local demo use a clearly marked sample reference. Only the connected service extracts an actual PDF/image.
 - Preset definitions are extraction field maps, including nested groups. They are not arbitrary executable JSON or automatic Form Studio generation.
@@ -47,6 +47,6 @@ The original offering audit remains in `existing-offerings.md`. The current READ
 
 ## Verification result
 
-- 8 demo browser scenarios passed, including source page tracking, JSON import, missing fields, persistent conversations, mobile widths, save/reopen and unsaved-edit protection.
-- 13 connected browser scenarios passed using intercepted HTTP responses, covering extraction payloads, rejected credentials, ingestion/mapping, chat polling/evidence/chart tables and the complete source + JSON → editable result → saved review journey.
+- 9 demo browser scenarios passed, including source page tracking, JSON import, missing fields, persistent conversations, mobile widths, save/reopen and unsaved-edit protection.
+- 13 connected browser scenarios passed using intercepted HTTP responses, covering extraction payloads, rejected credentials, ingestion/mapping, chat document-selection and deleted-document guards and the complete source + JSON → editable result → saved review journey.
 - TypeScript production build and ESLint passed before the release commit. Live service credentials and customer-document processing were not exercised.
